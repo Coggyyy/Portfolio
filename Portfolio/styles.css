@@ -179,6 +179,7 @@ nav a:hover {
     background: #0f1115;
     border-radius: 13px;
     box-sizing: border-box;
+    margin-top: -100px;
 }
 
 .project-grid {
@@ -186,6 +187,18 @@ nav a:hover {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     justify-content: center;
     gap: 30px;
+}
+
+@media (max-width: 900px) {
+    .project-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 600px) {
+    .project-grid {
+        grid-template-columns: 1fr;
+    }
 }
 
 .project-card 
@@ -333,4 +346,30 @@ nav a:hover {
     fill: currentColor;
 }
 
+.project-hero {
+    padding: 15vh 1vw;
+}
 
+.project-hero-content {
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+
+    padding-left: 9vw;
+    padding-right: 0;
+
+    box-sizing: border-box;
+}
+
+.project-hero h4
+{
+    font-size: 36px;
+    margin-top: -40px;
+}
+
+.project-hero p
+{
+    font-size: 20px;
+    margin-top: -40px;
+    max-width: 750px;
+}
