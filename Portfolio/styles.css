@@ -15,6 +15,7 @@ body
     background: var(--background); 
     color: white; /* text colour */
     font-family: var(--font-text);
+    margin: 0;
 }
 
 h1
@@ -31,16 +32,28 @@ p
     color: var(--text-color2);
 }
 
-/* ---------- Hero Section ---------- */
-.hero
+.container
 {
+    width: 100%;
+    max-width: 1200px;
+    margin: 0;
+    padding: 0 9vw;
+    box-sizing: border-box;
+}
+/* ---------- Hero Section ---------- */
+.hero {
+    padding: 15vh 20px;
+}
+
+.hero-content {
+    width: 100%;
+    max-width: 1700px;
+    margin: 0 auto;
     
-    display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding: 15vh 9vw;
-    
-    text-align: left;
+    padding-left: 9vw;
+    padding-right: 0;
+
+    box-sizing: border-box;
 }
 
 .hero h4
@@ -110,18 +123,21 @@ header
 {
     position: fixed;
     top: 25px;
-    left: 18vh;
-    right: 18vh;
-    background: var(--background);
+    left: 25vh;
+    right: 25vh;
+    background: rgba(15, 17, 21, 0.9);
+    height: 70px;
     
     display: flex;
     justify-content: space-between;
     align-items: center;
     
-    padding: 25px 20vw;
+    padding: 0 30px;
     
     border: 1px solid #333;
-    border-radius: 12px;
+    border-radius: 5px;
+    backdrop-filter: blur();
+    box-sizing: border-box;
 
 }
 
@@ -129,7 +145,6 @@ header
 {
     font-size: 20px;
     font-weight: bold;
-    transform: translateX(-300px);
     
 }
 
@@ -151,31 +166,74 @@ nav a:hover {
 /* ---------- Project Styles ---------- */
 
 .projects {
-    padding: 50px 9vw;
+    padding: 50px 20px;
 }
 
 .projects-container
 {
-    padding: 40px;
+    width: 100%;
+    max-width: 1500px;
+    margin: 0 auto;
+    padding: 30px;
+    
     background: #0f1115;
     border-radius: 13px;
+    box-sizing: border-box;
 }
 
 .project-grid {
     display: grid;
-    grid-template-columns: repeat(3, 450px);
+    grid-template-columns: repeat(3, minmax(0, 1fr));
     justify-content: center;
     gap: 30px;
 }
 
 .project-card 
 {
+    position: relative;
     background: var(--background);
-    border: 1px solid darkgrey;
+    border: 1px solid black;
     border-radius: 8px;
     overflow: hidden;
-  
+    
+    transition: border-color 0.2s ease;
+    color:inherit;
+    text-decoration: none;
 }
+
+.project-card:hover {
+    border-color: white;
+}
+
+.project-hover {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 20px 15px;
+
+    background: rgba(15, 17, 21, 0.92);
+
+    opacity: 0;
+    transform: translateY(100%);
+
+    transition: opacity 0.2s ease, transform 0.2s ease;
+
+    pointer-events: none;
+}
+
+.project-card:hover .project-hover {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.project-hover p {
+    margin: 0;
+    color: white;
+    font-size: 13px;
+}
+
 
 .project-image img 
 {
@@ -187,6 +245,9 @@ nav a:hover {
 
 .project-image {
     position: relative;
+    width: 100%;
+    height: 200px;
+    overflow: hidden;
 }
 
 .project-info {
