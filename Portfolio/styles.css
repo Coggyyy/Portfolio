@@ -1,8 +1,8 @@
 ﻿:root {
     --background: #1e2024;
     --text-color: white;
-    --highlight-color: #a545e6;
-    --accent-color: #a545e6;
+    --highlight-color: #8c5bcd;
+    --accent-color: #8c5bcd;
     --text-color2: #a1a1a1;
     --font-main: 'Outfit', sans-serif;
     --font-text: 'Work Sans', sans-serif;
@@ -77,11 +77,15 @@ p
     gap: 20px;
 }
 
-.hero-buttons button
+.hero-buttons a
 {
     width: 150px;
     height: 50px;
     cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+    text-justify: center;
+    line-height: 50px;
     
     background: transparent;
     border: 1px solid var(--accent-color);
@@ -91,7 +95,7 @@ p
     transition: 0.2s
 }
 
-.hero-buttons button:hover {
+.hero-buttons a:hover {
     background: var(--accent-color);
     color: #000;
     box-shadow: 0 0 15px var(--accent-color);
@@ -123,8 +127,8 @@ header
 {
     position: fixed;
     top: 25px;
-    left: 25vh;
-    right: 25vh;
+    left: 12vw;
+    right: 12vw;
     background: rgba(15, 17, 21, 0.9);
     height: 70px;
     
@@ -138,6 +142,8 @@ header
     border-radius: 5px;
     backdrop-filter: blur();
     box-sizing: border-box;
+    
+    z-index: 1000;
 
 }
 
@@ -153,6 +159,7 @@ nav {
     gap: 40px;}
 
 nav a {
+    position: relative;
     color: white;
     text-decoration: none;
     font-size: 16px;
@@ -161,6 +168,24 @@ nav a {
 
 nav a:hover {
     color: var(--highlight-color);
+}
+
+nav a.active {
+    color: var(--highlight-color);
+    font-weight: bold;
+}
+
+nav a.active::after
+{
+    content: "";
+    position: absolute;
+    width: 60%;
+    left: 20%;
+    bottom: -8px;
+    
+    height: 2px;
+    background: var(--accent-color);
+    border-radius: 2px;
 }
 
 /* ---------- Project Styles ---------- */
@@ -215,7 +240,8 @@ nav a:hover {
 }
 
 .project-card:hover {
-    border-color: white;
+    border-color: var(--accent-color);
+    box-shadow: 0 0 10px var(--accent-color)
 }
 
 .project-hover {
@@ -234,6 +260,7 @@ nav a:hover {
     transition: opacity 0.2s ease, transform 0.2s ease;
 
     pointer-events: none;
+    box-shadow: 0 0 20px var(--accent-color)
 }
 
 .project-card:hover .project-hover {
@@ -243,7 +270,7 @@ nav a:hover {
 
 .project-hover p {
     margin: 0;
-    color: white;
+    color: var(--accent-color);
     font-size: 13px;
 }
 
@@ -275,6 +302,44 @@ nav a:hover {
     margin: 0 0 20px;
     color: var(--text-color2);
 }
+
+.project-hero {
+    padding: 15vh 1vw;
+}
+
+.project-hero-content {
+    width: 100%;
+    max-width: 1800px;
+    margin: 0 auto;
+
+    padding-left: 9vw;
+    padding-right: 0;
+
+    box-sizing: border-box;
+}
+
+.project-hero h4
+{
+    font-size: 48px;
+    margin-top: -40px;
+}
+
+.project-hero p
+{
+    font-size: 20px;
+    margin-top: -40px;
+    max-width: 750px;
+}
+
+
+.project-hero-content .terminal-prompt
+{
+    font-size: 20px;
+    margin-top: 5px ;
+    padding: 0 0 40px
+}
+
+
 
 /* ---------- Project Tags ---------- */
 
@@ -346,30 +411,249 @@ nav a:hover {
     fill: currentColor;
 }
 
-.project-hero {
-    padding: 15vh 1vw;
+
+
+/* ---------- Project Page ---------- */
+.project-page
+{
+    width 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 120px 25px 40px;
+    box-sizing: border-box;
 }
 
-.project-hero-content {
-    width: 100%;
-    max-width: 1800px;
-    margin: 0 auto;
+.project-navigation
+{
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
 
-    padding-left: 9vw;
-    padding-right: 0;
+.project-navigation a
+{
+    text-decoration: none;
+    color: var(--accent-color);
+    font-size: 20px;
+    transition: 0.2s;
+}
+
+.project-navigation a:hover
+{
+    color: white;
+}
+
+.projectpage-hero
+{
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 40px;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.project-hero-info
+{
+    padding: 10px 5px;
+}
+
+.project-status
+{
+    display: flex;
+    gap: 8px;
+}
+
+
+.project-status span {
+    padding: 5px 9px;
+
+    border: 1px solid var(--accent-color);
+    color: var(--accent-color);
+    border-radius: 3px;
+
+    font-size: 14px;
+}
+
+.project-hero-info h1
+{
+    font-size: 50px;
+    margin 0 0 15px;
+    line-height: 1.15;
+    font-weight: 500;
+}
+
+.project-hero-info > p {
+    max-width: 400px;
+
+    color: var(--text-color2);
+
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+.project-main-image {
+    position: relative;
+
+    width: 100%;
+    height: 330px;
+
+    border: 2px solid var(--accent-color);
+    border-radius: 5px;
+
+    overflow: hidden;
 
     box-sizing: border-box;
 }
 
-.project-hero h4
-{
-    font-size: 36px;
-    margin-top: -40px;
+.project-main-image img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
 }
 
-.project-hero p
+.project-content
 {
-    font-size: 20px;
-    margin-top: -40px;
-    max-width: 750px;
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 25px;
+    padding: 15px;
+    background: rgba(15, 17, 21, 0.6);
+
+    border: 1px solid darkgray;
+    border-radius: 10px;
 }
+
+.project-overview {
+    padding: 10px;
+}
+
+.project-overview h2,
+.project-overview h3,
+.project-gallery h2 {
+    margin: 0 0 15px;
+
+    font-size: 20px;
+    font-weight: 500;
+}
+
+.project-overview p {
+    color: var(--text-color2);
+
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+.project-overview h3
+{
+    margin-top: 25px;
+    margin-bottom: 10px;
+    font-size: 20px;
+    font-weight: 500px
+}
+
+.project-overview ul {
+    padding-left: 15px;
+
+    margin: 0;
+}
+
+.project-overview li {
+    margin-bottom: 6px;
+
+    color: var(--text-color2);
+
+    font-size: 16px;
+}
+
+/* ---------- Project Page: Gallery ---------- */
+.gallery-main {
+    width: 100%;
+    height: 230px;
+
+    border: 1px solid #444;
+    border-radius: 3px;
+
+    overflow: hidden;
+}
+
+.gallery-main img {
+    width: 100%;
+    height: 100%;
+
+    display: block;
+
+    object-fit: cover;
+}
+
+.gallery-thumbnails {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 8px;
+
+    margin-top: 10px;
+}
+
+.gallery-thumbnails img {
+    width: 100%;
+    height: 65px;
+
+    object-fit: cover;
+
+    border: 1px solid #333;
+    border-radius: 3px;
+
+    cursor: pointer;
+
+    transition: border-color 0.2s ease;
+}
+
+.gallery-thumbnails img:hover {
+    border-color: var(--accent-color);
+}
+
+/* ---------- Project Page: Technical Details ---------- */
+.technical-details {
+    margin-top: 30px;
+
+    padding: 20px;
+
+    border: 1px solid darkgrey;
+    border-radius: 10px;
+
+    background: rgba(15, 17, 21, 0.6);
+}
+
+.technical-details h2 {
+    margin: 0 0 20px;
+
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.technical-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+
+    align-items: start;
+}
+
+.technical-grid span {
+    color: var(--accent-color);
+
+    font-size: 16px;
+}
+
+.technical-grid p {
+    margin: 5px 0 0;
+
+    color: var(--text-color2);
+
+    font-size: 14px;
+}
+
