@@ -657,3 +657,78 @@ nav a.active::after
     font-size: 14px;
 }
 
+/* ---------- Project Page: Devlog Section ---------- */
+
+.project-devlog
+{
+    margin-top: 40px;
+    
+    padding: 30px;
+    background: rgba(15, 17, 21, 0.6);
+
+    border: 1px solid #222;
+    border-radius: 10px;
+    border-color: darkgrey;
+
+    box-sizing: border-box;
+}
+
+.devlog-header {
+    padding-bottom: 30px;
+    border-bottom: 1px solid #222;
+}
+
+
+.devlog-header h2 {
+    margin: 0 0 10px;
+    
+}
+
+.devlog-header > p:last-child {
+    max-width: 1100px;
+    margin: 0;
+    color: var(--text-color2);
+    line-height: 1.6;
+}
+
+.devlog-entry {
+    max-width: 1100px;
+    margin: 45px auto 0;
+}
+
+.devlog-entry h3 {
+    margin: 0 0 15px;
+
+    color: var(--accent-color);
+    
+    font-weight: 500;
+    font-size: 20px;
+}
+
+.devlog-entry p {
+    margin: 0 0 18px;
+
+    color: var(--text-color2);
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.devlog-image {
+    margin: 25px 0 30px;
+
+    border: 1px solid #333;
+    border-radius: 4px;
+
+    overflow: hidden;
+
+    background: #08090d;
+}
+
+.devlog-image img {
+    display: block;
+
+    width: 100%;
+    height: auto;
+}
+
+
