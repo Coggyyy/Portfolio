@@ -715,20 +715,16 @@ nav a.active::after
 
 .devlog-image {
     margin: 25px 0 30px;
-
-    border: 1px solid #333;
-    border-radius: 4px;
-
-    overflow: hidden;
-
-    background: #08090d;
+    display: inline-block;
+    
 }
 
 .devlog-image img {
     display: block;
-
     width: 100%;
     height: auto;
+    border: 1px solid white;
+    border-radius: 4px;
 }
 
 

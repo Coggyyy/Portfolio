@@ -177,13 +177,107 @@
             <h3>COMBAT SYSTEM</h3>
 
             <p>
-                How the combat works innit
+                The combat system was the main bread and butter for this project and the thing I spent the most time on. The system is split across three different blueprints. The game manager controls the overall flow of the battle, 
+                the Battle UI, which handles player actions such as attacking and guarding, and finally the Enemy, which controls their own actions.
             </p>
+
+            <p>
+            I started by creating the game manager. When a battle begins, it stores the player's location so they can be returned to the same position afterwards. This is because of how I set the battle transition up; the player 
+                gets teleported to some place in the level where the battle scene is stored, hence why I need their "pre-battle position". Creates the battle UI and switches the player's control scheme to the battle-specific input map. 
+                Then the player and camera are moved into the separate battle area.
+            </p>
+
             <div class="devlog-image">
-                <img src="IMG_5893.jpg" alt="Combat system architecture">
+                <img src="CPPPersonaIntro.gif" alt="Battle Intro" style="width:75%;height:75%">
             </div>
+
+            <p>
+                I designed the controls with controller support in mind from the beginning. Having played the Persona series myself, I wanted the battle system to feel natural to navigate with a controller, particularly when selecting commands 
+                and skills. This influenced how the UI and inputs were structured rather than treating controller support as an afterthought.
+            </p>
+
+            <p>
+                The next part of the game manager was the combat handler, which handled the actions taking place during the battle. This included moving the camera to the character being attacked and handling timers so that animations and VFX 
+                could play out correctly before the next turn.
+            </p>
+
+            <p>
+                Finally was the end battle function. This handled the transition back to the overworld, pretty much being a reverse of the setup when combat began, restoring the player's normal control scheme and their original position. In a 
+                full game, this would allow the player to continue exploring and move on to their next encounter.
+            </p>
+
+            <p>
+                The battle UI is responsible for handling the player's combat actions, with 2 different attack types: Skills and Melee attacks. Skills were the more complex of the two, as each one would have different functionality within the code.
+            </p>
+
+            <p>
+                When a skill is selected, the system checks whether the player has enough resources before executing the attack (HP or SP). The camera and Niagara effects are then triggered before the damage is applied to the enemy. Physical skills 
+                consume HP, while magical skills consume SP, with this resource management handled by a function on the player character.
+            </p>
+
+            <div class="devlog-image">
+                <img src="CPPPersonaAttack.gif" alt="Attack Showcase" style="width:75%;height:75%">
+            </div>
+
+            <p>
+                All skills are stored in a Data Table, allowing for their values and properties to be easily edited and tested without having to modify the underlying logic, making the whole system modular.
+            </p>
+
+            <div class="devlog-image">
+                <img src="PlayerSkiolls.png" alt="Player Skills Datatable">
+            </div>
+
+            <p>
+                Last up is the enemy actor. The enemy handles things such as taking damage and checking when its health reaches zero, which triggers the end of the battle in the game manager. The more interesting part of the 
+                enemy was creating its AI and deciding how it would choose its attacks.
+            </p>
+
+            <p>
+                For this demo, I wanted the enemy to have its own set of skills rather than sharing the player's skill list. This allowed me to give the enemy skills that suited its character while keeping the two systems 
+                separate. The enemy skills have their own weight value that determines how likely it is to be selected. This allowed me to make weaker skills more common while making powerful skills less frequent. I also 
+                gave the enemy a one-shot attack with a very low chance of being selected, but it was in line with their character, so I felt like it was a cool thing to add. If the weighted system fails for some reason, 
+                a fallback system selects a random skill from the available list instead.
+            </p>
+
+            <div class="devlog-image">
+                <img src="KnightSKills.png" alt="Player Skills Datatable">
+            </div>
+
+            <p>
+                Once a skill has been chosen, the enemy follows the same general combat flow as the player, with the camera moving to the target and the relevant UI and visual effects playing before the damage is applied.
+            </p>
+            
         </article>
-        
+
+        <article class="devlog-entry">
+
+            <h3>ABILITY SYSTEM</h3>
+
+            <p>
+                How the abilities are made and ran
+            </p>
+
+        </article>
+
+        <article class="devlog-entry">
+
+            <h3>UI</h3>
+
+            <p>
+                How the menus and HUD was implemented
+            </p>
+
+        </article>
+
+        <article class="devlog-entry">
+
+            <h3>WHAT I LEARNT</h3>
+
+            <p>
+                what I learnt innit
+            </p>
+
+        </article>
         
         
     </section>
