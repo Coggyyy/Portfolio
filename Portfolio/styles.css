@@ -705,6 +705,21 @@ nav a.active::after
     font-size: 20px;
 }
 
+.devlog-entry h4 {
+    margin: 0 0 15px;
+    font-weight: 500;
+    font-size: 16px;
+}
+
+.devlog-entry li
+{
+    margin-bottom: 6px;
+
+    color: var(--text-color2);
+
+    font-size: 16px;
+}
+
 .devlog-entry p {
     margin: 0 0 18px;
 
@@ -719,6 +734,19 @@ nav a.active::after
     
 }
 
+.devlog-video
+{
+  
+    display: inline-block;
+}
+
+.devlog-video video {
+    width: 100%;
+    height: auto;
+    border: 1px solid white;
+    border-radius: 4px;
+}
+
 .devlog-image img {
     display: block;
     width: 100%;
@@ -727,4 +755,50 @@ nav a.active::after
     border-radius: 4px;
 }
 
+html {
+    scroll-behavior: smooth;
+}
 
+.devlog-entry[id] {
+    scroll-margin-top: 110px;
+}
+
+.page-toc {
+    position: fixed;
+    top: 110px;
+    left: max(20px, calc((100vw - 1100px) / 2 - 200px));
+    width: 180px;
+    z-index: 10;
+}
+
+.page-toc > p {
+    font-size: 12px;
+}
+
+.page-toc nav {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-left: 1px solid #333;
+    padding-left: 12px;
+}
+
+.page-toc a {
+    color: var(--text-color2);
+    font-size: 14px;
+    text-decoration: none;
+}
+
+.page-toc a:hover {
+    color: var(--accent-color);
+}
+
+@media (max-width: 1400px) {
+    .page-toc {
+        display: none;
+    }
+}
+
+.page-toc a[aria-current="location"] {
+    color: var(--accent-color);
+}

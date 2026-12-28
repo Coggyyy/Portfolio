@@ -1,5 +1,5 @@
 ﻿<!DOCTYPE html>
-<html lang="en">
+<html lang="en" xmlns="http://www.w3.org/1999/html">
 <head>
     <meta charset="UTF-8">
     <title>Bradley R | Persona Battle System</title>
@@ -13,6 +13,10 @@
 
 
 </head>
+
+
+
+
 <body>
 
 <header>
@@ -50,7 +54,8 @@
             </div>
             
             <h1> Persona 5 Style Battle System</h1>
-            <p>  My first time doing anything to do with C++ in  Unreal Engine so I made a battle system from a game I like.</p>
+            <p>  A turn-based combat prototype inspired by Persona 5, developed in Unreal Engine using C++. Features 
+                include, a modular skill system, resource management, enemy decision-making and a controller-focused combat interface </p>
             
             <div class="project-tags">
                 <span class="unreal">Unreal Engine</span>
@@ -62,7 +67,7 @@
             
         </div>
         
-        <div class="project-main-image">
+        <div class="project-main-image" id="overview">
             <img src="CPPPersonaShowcase.gif">
         </div>
     </section>
@@ -143,14 +148,28 @@
             </div>
     </section>
     
-    <section class="project-devlog">
+    <section class="project-devlog"> <div class="devlog-layout">
+        <aside class="page-toc">
+            <p>ON THIS PAGE</p>
+            <nav aria-label="On this page">
+                <a href="#overview">Overview</a>
+                <a href="#project-goals">Project Goals</a>
+                <a href="#system-architecture">System Architecture</a>
+                <a href="#combat-system">Combat System</a>
+                <a href="#ability-system">Ability System</a>
+                <a href="#ui">UI</a>
+                <a href="#showcase">Showcase</a>
+                <a href="#reflection">Reflection</a>
+            </nav>
+        </aside>
+        
         
         <div class="devlog-header">
             <h2>DEVELOPMENT<span class="highlight">_</span></h2>
             <p>A deeper look into how I designed and implemented the main systems into this project.</p>
         </div>
         
-        <article class="devlog-entry">
+        <article class="devlog-entry" id="project-goals">
             
             <h3>PROJECT GOALS</h3>
             
@@ -158,26 +177,40 @@
                 The thing I wanted to achieve with this project was to get a better understanding of C++ as it was my first time doing anything with C++ in a game engine or programming for that matter, 
                 inside of a game engine. This also doubled as a university assignment, so I needed to make sure my work would be good enough to get me the highest grades possible.
             </p>
+            
+            <p>
+                The core objective however, was to create a functional turn-based battle system inspired by Persona 5, with a focus on creating a modular skill system, player interaction, and enemy decision-making.
+            </p>
+            
+            <h4> The main areas of focus were:</h4>
+            
+            <ul>
+                <li>Creating a complete battle loop, including enetering and exiting encounters. </li>
+                <li>Developing a flexible skill system with configurable properties. </li>
+                <li> Implementing enemy behaviour that could select attacks based on weighted properties </li>
+                <li> Designing an interface that supported controller navigation </li>
+                
+            </ul>
         </article>
 
-        <article class="devlog-entry">
+        <article class="devlog-entry" id="system-architecture">
 
             <h3>SYSTEM ARCHITECTURE</h3>
 
             <p>
-                As mentioned previously, it was my first time doing anything with C++ inside Unreal Engine, so I felt like the best way to try and understand it was to make my entire project utilise C++. 
+                It was my first time doing anything with C++ inside Unreal Engine, so I felt like the best way to try and understand it was to make my entire project utilise C++. 
                 Looking back, this probably wasn't the best idea, not only from the experience I have now but also from being told it's best to utilise Blueprints and C++, as they both work well with each other. 
                 Also, when it comes to working in a team with designers and other areas that might not be as proficient in programming, it saves them from needing to go into the code and touch things; 
                 they can use the Blueprint version instead.
             </p>
         </article>
 
-        <article class="devlog-entry">
+        <article class="devlog-entry" id="combat-system">
 
             <h3>COMBAT SYSTEM</h3>
 
             <p>
-                The combat system was the main bread and butter for this project and the thing I spent the most time on. The system is split across three different blueprints. The game manager controls the overall flow of the battle, 
+                The combat system was the main bread and butter for this project and the thing I spent the most time on. The system is split across three different C++ classes. The game manager controls the overall flow of the battle, 
                 the Battle UI, which handles player actions such as attacking and guarding, and finally the Enemy, which controls their own actions.
             </p>
 
@@ -240,7 +273,7 @@
             </p>
 
             <div class="devlog-image">
-                <img src="KnightSKills.png" alt="Player Skills Datatable">
+                <img src="KnightSKills.png" alt="Enemy Skills Datatable">
             </div>
 
             <p>
@@ -249,7 +282,7 @@
             
         </article>
 
-        <article class="devlog-entry">
+        <article class="devlog-entry" id="ability-system">
 
             <h3>ABILITY SYSTEM</h3>
 
@@ -259,32 +292,126 @@
 
         </article>
 
-        <article class="devlog-entry">
+        <article class="devlog-entry" id="ui">
 
             <h3>UI</h3>
 
             <p>
-                How the menus and HUD was implemented
+                With this project taking inspiration from Persona 5, I wanted to make sure the UI was as close to the original as possible. This meant I had to recreate all of the HUD elements that would be used from scratch. 
+                This mainly included the skill and item selection widgets. I wanted to make sure that the menus felt smooth and responsive, so I implemented animations as well as a highlight effect on the selected skill/item.
+                I also made sure the UI could adapt to different screen sizes and resolutions,  ensuring that the player could easily navigate through the UI regardless of their device or screen size.
+            </p>
+            
+            <div class="devlog-image"> 
+                <img src="CPPPersonaUI.gif" alt="UI Showcase" style="width:70%;height:70%">
+            </div>
+
+            <p>
+                The UI itself should've been made in Blueprints, but like I mentioned at the start, I wanted to do everything in C++ for this project, so I created the UI in C++ too. This proved to be a challenge, as I had to learn
+                how to create and manage widgets in C++, it was a steep learning curve but I felt like it fundamentally function the same as normal C++ programmiing. The difficult part was having it communicate with the rest of the systems,
+                as I had to make sure the UI could send and receive data from the other systems, such as the player and enemy actors. This was done through a combination of delegates and events, which allowed me to create a flexible and
+                modular system that could be easily expanded upon in the future.
+            </p>
+                
+            <p>
+                If I was to revist this I'd definitely do a good chunk of the UI in Blueprints. The class itself would be in C++ and variables would be exposed to Blueprints but if I was working in a team for example, it 
+                would be easier for a designer to work on the UI in Blueprints rather than having to touch the C++ code.
             </p>
 
         </article>
-
-        <article class="devlog-entry">
-
-            <h3>WHAT I LEARNT</h3>
-
+        
+        <article class="devlog-entry" id="showcase">
+        
+        <h3>SHOWCASE</h3>
+        
             <p>
-                what I learnt innit
+                A showcase of the project in action, showing off the combat system and UI.
+            </p>
+            
+            <div class ="devlog-video">
+                <video controls>
+                    <source src="CPPPersonaShowcase.mp4" type="video/mp4" style="width: 70%; height: 70%;">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
+                 
+        </article>
+        
+
+        <article class="devlog-entry" id="reflection">
+
+            <h3>REFLECTION</h3>
+
+            <h4> What Worked </h4>
+            <p>
+                I think the fundamental systems of the project worked well and communicated with eachother as intended. The combat system was functional and could easily be expanded upon with new skills, enemies, and other features like
+                a targetting system. The UI was functional and could be navigated with a controller, which was one of my main goals. The project was also completed within the time frame of the assignment, resulting in me receiving a 
+                First Class grade for the project. 
+            </p>
+
+            <h4> What I'd Improve</h4>
+            <p>
+                The main thing for me to improve would be the UI. I think it could adopt a more modular approach, as right now the skills inside of it are hardcoded into the widget, which when thinking about the game being an RPG, it would
+                be better to have the skills be generated dynamically based on the player's skill list. I'd also like to improve the enemy AI, as right now all it does is select a skill based on its weight. It doesn't take into account
+                the player's actions or current state of the battle like its own health. This improvement is more focused on algorithmic thinking and would require a more complex system to be implemented, which would be a good challenge for me to tackle in the future.
+            </p>
+            
+            <p>
+                The final thing I'd like to improve is the combat system itself. Right now it is a very basic turn-based system, but I'd like to add more depth to it by adding things like status effects, buffs and debuffs, and other mechanics that would make the combat more engaging and strategic.
+                I would also like to add a targetting system as there is only one enemy in the current implementation, but if there were multiple enemies, it would be nice to have a way to select which enemy to attack. This would add another layer of strategy to the combat and make it more engaging for the player.
+                I could also look at making multi-hit skills which would also work well with the targetting system, as the player could choose to hit multiple enemies with one skill. Overall, I think there is a lot of potential for improvement in the combat system, and I look forward to tackling these challenges in the future.
+            </p>
+
+            <h4> What I Learned </h4>
+            <p>
+                The key take away was getting a grasp on C++ and the quriks it has inside of Unreal Engine. I learned how to create and manage classes, functions, and variables in C++, as well as how to use pointers and references effectively. 
+                I also learned how to create and manage widgets in C++, which was a challenge but served as a great learning experience. I learned how to use delegates and events to communicate between different systems, which was a key part of making the combat system work. 
+                Overall, I feel like I have a much better understanding of C++ and how to use it effectively in Unreal Engine.
+            </p>
+            
+            <p>
+                The other main point was to not have the ENTIRE project in C++. I think it would have been better to have the UI in Blueprints and the core systems in C++, as this would have allowed for a more modular approach and would have made it easier to work with potential team members who may not be as proficient in C++.
             </p>
 
         </article>
         
         
     </section>
+    </div>
     
 </main>
 
+<script>
+    const tocLinks = [...document.querySelectorAll('.page-toc a[href^="#"]')];
+    const sections = tocLinks
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
 
+    function updateActiveToc() {
+        const offset = 110; 
+        let activeSection = null;
+
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top <= offset) {
+                activeSection = section;
+            } else {
+                break;
+            }
+        }
+
+        tocLinks.forEach(link => {
+            if (activeSection && link.hash === `#${activeSection.id}`) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", updateActiveToc, { passive: true });
+    window.addEventListener("hashchange", updateActiveToc);
+    updateActiveToc();
+</script>
 
 </body>
 </html>
