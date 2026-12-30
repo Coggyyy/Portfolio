@@ -153,6 +153,16 @@
                 <a href="#overview">Overview</a>
                 <a href="#project-goals">Project Goals</a>
                 <a href="#menu-architecture">Menu Architecture</a>
+                <a href="#menu-features">Menu Breakdown</a>
+                
+                    <div class="toc-subsections">
+                        <a href="#abilities">Abilities</a>
+                        <a href="#items">Items</a>
+                        <a href="#stats">Stats</a>
+                        <a href="#equipment">Equipment</a>
+                        <a href="#attributes">Attributes</a>
+                    </div>
+                
                 <a href="#navigation-screen-flow">Navigation & Screen Flow</a>
                 <a href="#modular-ui">Modular UI Components</a>
                 <a href="#input-interaction">Input & Interaction</a>
@@ -183,20 +193,24 @@
         <article class="devlog-entry" id="menu-architecture">
 
             <h3>MENU ARCHITECTURE</h3>
-
-            <p>
-                The menu system itself was designed to be easy to navigate for the player as well as easy to manage for the developer. Each menu has its own widget and manages its own functionality, which allows for easy 
-                expansion of the menu system in the future if needed.
-                Each menu is accessed through the initial pause menu, which basically acts as the main hub for all other menus. The pause menu has buttons for each of the other menus, which when clicked, will open the corresponding
-                menu and close the pause menu.
-            </p>
             
-            <p> 
-                I wanted my menu to have an overarching theme to it, so I decided to have my menus based on constellations/space. This is reflected in the background of the menus, as well as the layout of each menu.
+            <p>
+                The menu system was designed with two primary considerations in mind: providing an intuitive user experience for the player and maintaining a modular structure that would be easy to manage and expand upon during development.
             </p>
             
             <p>
-                The menu I created contains 6 different sub menus, each with their own functionality. The menus are as follows:
+                Each menu is implemented as its own widget, with its functionality and layout being managed independently. This separates the different menu systems from one another, allowing for individual menus to be modified or
+                expanded upon without requiring changes to the entire interface. 
+            </p>
+            
+            <p>
+                Navigation is handled through the initial pause menu, which acts as the central hub for the systems. From here, the player can access six different sub menus, with the selected menu replacing the pause menu when opened. If
+                the player is in one of the sub menus and wishes to return to the pause menu, they can do so by pressing the back button (C on keyboard, B or Circle on controller) which will close the current sub menu and return them to the pause menu. 
+                This design allows for a clear and straightforward navigation flow, ensuring that players can easily access and manage their abilities, items, stats, equipment, attributes, and options without confusion.
+            </p>
+            
+            <p>
+                The six sub menus are as follows:
             </p>
                 <ul>
                     <li>Abilities</li>
@@ -206,9 +220,22 @@
                     <li>Attributes</li>
                     <li>Options</li>
                 </ul>
+            
+            <div class="devlog-image">
+                <img src="rpgmenuHeirachy.png" alt="MenuArchitectureShowcase" style="width:45%;height:45%">
+            </div>
+
+        </article>
+        
+        <article class="devlog-entry" id="menu-features">
+            
+            <h3>MENU BREAKDOWN</h3>
+            
+            <h4 id="abilities">Abilities</h4>
             <p>
                 Starting with the abilities menu, this menu acts as a skill tree for the player to manage their abilities. The player can view their current abilities, as well as unlock new abilities by spending skill points. When 
-                hoving over an ability, the player can view the ability's description and stats.
+                hoving over an ability, the player can view the ability's description and stats. Being able to hover over something to view its description is a feature that is present within most of the menus, as it allows for 
+                the player to view information about their abilities, items, equipment, and attributes without having to navigate away from the menu they are currently in.
             </p>
 
             <div class="devlog-image">
@@ -216,16 +243,64 @@
             </div>
             
             <p>
-                Next is the items menu, which allows the player to view and manage their items which are sorted into different categories. The player can also use items from this menu, which will apply the item's effect to the player. When hovering over an item, the player can view the item's description and stats.
+                This was the menu I spent the most time on, as it was the most complicated menu to implement. This project was part of a framework provided by my university, which included a basic combat system.
+                The player initially had 4 abilities, which they had access to from the getgo. I changed how the player's abilities were managed, so that they started off with only one and would have to unlock new abilities by spending skill points.
             </p>
             
+            <p>
+                The skill tree contained 4 main widgets, the skill tree itself, the skill buttons, skill description, and the nodes connecting each skill. I'll talk more about the buttons in the modular UI section, but the skill tree
+                is made up of a bunch of skill buttons called "WBP_SkillButton", which was a widget I created that stored data related to that skill and would be able to be unlocked if the player had enough skill points.
+                The node widgets would be linked to a skill button and wait for it to be unlocked, which would trigger the node to change how it looks. This is done by each node being given a button reference in the designer menu and then 
+                running an event when the button is unlocked. The skill description widget would wait for one of the buttons to be hovered over,
+                and would pull the data from the button to display the skills decription and stats.
+            </p>
+
+            <div class="devlog-image">
+                <img src="rpgmenuAbilityBPs.png" alt="AbilityMenuShowcase" style="width:100%;height:100%">
+            </div>
+            
+            <h4 id="items">Items</h4>
+            <p>
+                Next is the items menu, which allows the player to view and manage their items which are sorted into different categories. The player can also use items from this menu, which will apply the item's effect to the player.
+            </p>
+
             <div class="devlog-image">
                 <img src="rpgmenuItem.png" alt="ItemsMenuShowcase" style="width:70%;height:70%">
             </div>
             
             <p>
-                The stats menu allows the player to view their current stats and selected skills. Here the player can see their health, mana, stamina, and attribute levels. They can swap out their selected skills for other skills they have unlocked through the abilities menu. 
-                
+                The items menu wasn't too difficult to make, as the framework already provided an inventory ststem that I could use to access the player's items. I just had to create a widget that would be fed the item's 
+                data and display it in the menu.
+            </p>
+            
+            <p>
+                The Process:
+            </p>
+            
+            <ul>
+                <li>Retrieve the player's inventory.</li>
+                <li>Iterate through the available items.</li>
+                <li>Check whether the item class is valid.</li>
+                <li>Create an item button widget.</li>
+                <li>Add the generated widget to the scroll box</li>
+            </ul>
+            
+            <div class="devlog-image">
+                <img src="rpgMenuItembuttonspawner.png" alt="ItemsMenuShowcase" style="width:90%;height:90%">
+            </div>
+            
+            <p>
+                The item button could be clicked on which would run the item's use function (provided by the framework) and either remove it from the player's inventory or reducs its stack count when the item is stackable.    
+            </p>
+            
+            <div class="devlog-image">
+                <img src="rpgmenuItemUse.png" alt="ItemsMenuShowcase" style="width:70%;height:70%">
+            </div>
+            
+            <h4 id="stats">Stats</h4>
+            <p>
+                The stats menu allows the player to view their current stats and selected skills. Here the player can see their health, mana, stamina, and attribute levels. They can swap out their selected skills for other skills
+                they have unlocked through the abilities menu.
             </p>
             
             <div class="devlog-image">
@@ -233,7 +308,28 @@
             </div>
             
             <p>
-                The equipment menu allows the player to view and manage their equipment. The player can equip and unequip different pieces of equipment, which will affect their stats. When hovering over a piece of equipment, the player can view the equipment's description and stats.
+                I was quite pleased with how this one turned out. In terms of features, it has the one that I am most proud of, which is the ability to swap out skills. The player can click one of the selected skills which then
+                casues the menu to enter the "swapping mode", which brings up a new widget that displays all of the player's unlocked skills. The player can then click one of the unlocked skills to swap it with the selected skill. 
+                This was a feature that I wanted to implement as it allows the player to customize their skill set and adapt to different situations (assuming it was a full game).
+            </p>
+            
+            <p>
+                I'm going to place screenshots of the blueprints behind the swapping system here.
+            </p>
+
+            <div class="image-gallery">    <button class="gallery-thumb" type="button" data-full="rpgmenuSkill1.png">        <img src="rpgmenuSkill1.png" alt="Skill swapping blueprint 1">    </button>
+                <button class="gallery-thumb" type="button" data-full="rpgmenuSkill2.png">        <img src="rpgmenuSkill2.png" alt="Skill swapping blueprint 2">    </button>
+                <button class="gallery-thumb" type="button" data-full="rpgmenuSkill3.png">        <img src="rpgmenuSkill3.png" alt="Skill swapping blueprint 3">    </button>
+                <button class="gallery-thumb" type="button" data-full="rpgmenuSkill4.png">        <img src="rpgmenuSkill4.png" alt="Skill swapping blueprint 4">    </button>
+                <button class="gallery-thumb" type="button" data-full="rpgmenuSkill5.png">        <img src="rpgmenuSkill5.png" alt="Skill swapping blueprint 5">    </button>
+                <button class="gallery-thumb" type="button" data-full="rpgmenuSkill6.png">        <img src="rpgmenuSkill6.png" alt="Skill swapping blueprint 6">    </button>
+                <button class="gallery-thumb" type="button" data-full="rpgmenuSkill7.png">        <img src="rpgmenuSkill7.png" alt="Skill swapping blueprint 7">    </button></div>
+            <dialog class="image-dialog">    <button class="dialog-close" type="button" aria-label="Close enlarged image">        <i class="fa-solid fa-xmark"></i>    </button>    <img class="dialog-image" src="" alt="Expanded project screenshot"></dialog>
+            
+            
+            <h4 id="equipment">Equipment</h4>
+            <p>
+                The equipment menu allows the player to view and manage their equipment. The player can equip and unequip different pieces of equipment, which will affect their stats. 
                 Each piece of equipment is also sorted into different categories, which the player can navigate through using the menu's tabs.
             </p>
             
@@ -242,12 +338,33 @@
             </div>
             
             <p>
-                The attributes menu allows the player to manage their attribute points, which they can spend to increase their stats. The player can view their current attribute levels and how many attribute points they have available to spend. This menu is quite lackluster compared to the others,
-                as it only allows the player to spend their attribute points points. There is no information about what each attribute does, which is something I would like to improve in the future.
+                The equipment menu was quite similar to the items menu in terms of implementation, as it also used the framework's inventory system to access the player's equipment.
+                The main difference is that the equipment menu has tabs for each category of equipment, which allows the player to easily navigate through their equipment. Getting equipment was also quite easy as
+                the framework came with ENUMs for the different item and equipment types, which I could use to filter the player's equipment based on the selected tab.
+            </p>
+            
+            <div class="devlog-image">
+                <img src="rpgmenuEquipscroll.gif" alt="EquipmentMenuShowcase" style="width:70%;height:70%">
+            </div>
+            
+            <h4 id="attributes">Attributes</h4>
+            <p>
+                The attributes menu allows the player to manage their attribute points, which they can spend to increase their stats. The player can view their current attribute levels and how many attribute points they 
+                have available to spend.
             </p>
             
             <div class="devlog-image">
                 <img src="rpgmenuAttribute.png" alt="AttributesMenuShowcase" style="width:70%;height:70%">
+            </div>
+            
+            <p>
+                The attributes menu wasn't too difficult to implement either, as the framework came with functions to increase the player's attribute level. I just had to rework it a little bit to make it able to take into account
+                multiple levels, as the framework only allowed for a single level of each attribute. This was done by creating a new function that would take in the attribute's index and the amount to increase it by based on the 
+                difference of the local level and the main level. The player could also see how many attribute points they had available to spend, which was done by creating a new variable that would keep track of the player's available attribute points.
+            </p>
+            
+            <div class="devlog-image">
+                <img src="rpgmenuAttributeIncrease.png" alt="AttributesMenuShowcase" style="width:70%;height:70%">
             </div>
             
         </article>
@@ -337,6 +454,7 @@
     
 </main>
 
+<!-- scroll to clicked section -->
 <script>
     const tocLinks = [...document.querySelectorAll('.page-toc a[href^="#"]')];
     const sections = tocLinks
@@ -344,22 +462,20 @@
         .filter(Boolean);
 
     function updateActiveToc() {
-        const offset = 110; 
+        const offset = 110;
         let activeSection = null;
 
         for (const section of sections) {
             if (section.getBoundingClientRect().top <= offset) {
                 activeSection = section;
-            } else {
-                break;
             }
         }
 
         tocLinks.forEach(link => {
+            link.removeAttribute("aria-current");
+
             if (activeSection && link.hash === `#${activeSection.id}`) {
                 link.setAttribute("aria-current", "location");
-            } else {
-                link.removeAttribute("aria-current");
             }
         });
     }
@@ -368,6 +484,12 @@
     window.addEventListener("hashchange", updateActiveToc);
     updateActiveToc();
 </script>
+
+<!-- Image Dialog Script -->
+<script>    const dialog = document.querySelector(".image-dialog");    const dialogImage = document.querySelector(".dialog-image");    const closeButton = document.querySelector(".dialog-close");
+document.querySelectorAll(".gallery-thumb").forEach(button => {        button.addEventListener("click", () => {            dialogImage.src = button.dataset.full;            dialogImage.alt = button.querySelector("img").alt;            dialog.showModal();        });    });
+closeButton.addEventListener("click", () => dialog.close());
+dialog.addEventListener("click", event => {        if (event.target === dialog) {            dialog.close();        }    });</script>
 
 </body>
 </html>
