@@ -1,0 +1,373 @@
+﻿<!DOCTYPE html>
+<html lang="en" xmlns="http://www.w3.org/1999/html">
+<head>
+    <meta charset="UTF-8">
+    <title>Bradley R | JRPG Menu </title>
+    <link rel = "stylesheet" href="styles.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@100..900&family=Work+Sans:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+
+</head>
+
+
+
+
+<body>
+
+<header>
+    <div class="logo">Bradley Robotham</div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="projects.html">Projects</a>
+        <a href="#contact">About Me</a>
+    </nav>
+</header>
+
+<main class="project-page">
+    
+    <!-- Back to Previous -->
+    <div class ="project-navigation">
+        
+        <a href="projects.html">
+            <i class="fa-solid fa-arrow-left"></i>
+            Back To Projects</a>
+    </div>
+    
+    <!-- Project Hero Section -->
+    <section class="projectpage-hero">
+        
+        <div class="project-hero-info">
+            
+            <div class="project-status">
+                    <span class="solo">
+                        <i class ="fa-solid fa-user"<></i>
+                        Solo
+                    </span>
+                
+                    <span>Academic</span>
+            </div>
+            
+            <h1> JRPG Menu </h1>
+            <p>  A pause menu inspired by the modern Persona series design philosophy, developed in Unreal Engine. Features 
+                include, skill tree, multiple inventories for items and equipment, attribute management, and even an options menu </p>
+            
+            <div class="project-tags">
+                <span class="unreal">Unreal Engine</span>
+                <span class="blueprints">Blueprints</span>
+                <span>Gameplay</span>
+                <span>UI</span>
+            </div>
+            
+        </div>
+        
+        <div class="project-main-image" id="overview">
+            <img src="rpgMenuShowcase.gif" alt="Project Showcase">
+        </div>
+    </section>
+    
+    <!-- Overview/Gallery !-->
+    <section class ="project-content">
+        
+        <div class="project-overview">
+            
+            <h2>OVERVIEW<span class="highlight">_</span></h2>
+            <p>A JRPG menu system inspired by the modern Persona series. Built inside Unreal Engine for a university assignment.</p>
+        
+        
+        <h3>KEY FEATURES<span class="highlight">_</span></h3>
+        <ul>
+            <li> Skill Tree</li>
+            <li> Multiple Inventories</li>
+            <li> Attribute Management</li>
+            <li> Options Menu</li>
+        </ul>
+        </div>
+    
+        <div class="project-gallery">
+            
+            <h2>GALLERY<span class="highlight">_</span></h2>
+            
+            <div class="gallery-main">
+                <img src="Images/blender.svg" <!-- Replace with main image -->
+            </div>
+    
+            <div class="gallery-thumbnails">
+    
+                <img src="Images/gallery1.jpg" alt=""> <!-- Replace with images -->
+                <img src="Images/gallery2.jpg" alt=""> <!-- Replace with images -->
+                <img src="Images/gallery3.jpg" alt=""> <!-- Replace with images -->
+    
+            </div>
+        </div>
+    </section>
+
+    <!-- Technical Details !-->
+    <section class="technical-details">
+        
+        <h2>TECHNICAL DETAILS<span class="highlight">_</span></h2>
+        
+            <div class="technical-grid"> 
+            
+                <div>
+                    <span>ENGINE</span>
+                    <p>Unreal Engine 5.6</p>
+                </div>
+    
+                <div>
+                    <span>LANGUAGE</span>
+                    <p>Blueprints</p>
+                </div>
+    
+                <div>
+                    <span>TOOLS</span>
+                    <p>Blueprints, UMG</p>
+                </div>
+    
+                <div>
+                    <span>FOCUS</span>
+                    <p>UI</p>
+                </div>
+                
+                <div>
+                    <span>DATE</span>
+                    <p>March 2026</p>
+                </div>
+                
+                <div>
+                    <span>DURATION</span>
+                    <p>9 Weeks</p>
+                </div>
+            </div>
+    </section>
+    
+    <section class="project-devlog"> <div class="devlog-layout">
+        <aside class="page-toc">
+            <p>ON THIS PAGE</p>
+            <nav aria-label="On this page">
+                <a href="#overview">Overview</a>
+                <a href="#project-goals">Project Goals</a>
+                <a href="#menu-architecture">Menu Architecture</a>
+                <a href="#navigation-screen-flow">Navigation & Screen Flow</a>
+                <a href="#modular-ui">Modular UI Components</a>
+                <a href="#input-interaction">Input & Interaction</a>
+                <a href="#visualDesign">Visual Design & Feedback</a>
+                <a href="#showcase">Showcase</a>
+                <a href="#reflection">Reflection</a>
+            </nav>
+        </aside>
+        
+        
+        <div class="devlog-header">
+            <h2>DEVELOPMENT<span class="highlight">_</span></h2>
+            <p>A deeper look into how I designed and implemented the main systems into this project.</p>
+        </div>
+        
+        <article class="devlog-entry" id="project-goals">
+            
+            <h3>PROJECT GOALS</h3>
+            
+            <p>
+                The objective for this project was to get a better understanding of UMG and how to implment a complex UI system inside of Unreal Engine. Before this project,
+                I'd say that my knowledge of UMG wasn't lacking but it was limited to simple UI elements like buttons and text. This project was one of two optional modules for my
+                university course and I decided to take it as I was intrested in learning about the optimal way to implement UI inside of Unreal Engine. 
+            </p>
+
+        </article>
+
+        <article class="devlog-entry" id="menu-architecture">
+
+            <h3>MENU ARCHITECTURE</h3>
+
+            <p>
+                The menu system itself was designed to be easy to navigate for the player as well as easy to manage for the developer. Each menu has its own widget and manages its own functionality, which allows for easy 
+                expansion of the menu system in the future if needed.
+                Each menu is accessed through the initial pause menu, which basically acts as the main hub for all other menus. The pause menu has buttons for each of the other menus, which when clicked, will open the corresponding
+                menu and close the pause menu.
+            </p>
+            
+            <p> 
+                I wanted my menu to have an overarching theme to it, so I decided to have my menus based on constellations/space. This is reflected in the background of the menus, as well as the layout of each menu.
+            </p>
+            
+            <p>
+                The menu I created contains 6 different sub menus, each with their own functionality. The menus are as follows:
+            </p>
+                <ul>
+                    <li>Abilities</li>
+                    <li>Items</li>
+                    <li>Stats</li>
+                    <li>Equipment</li>
+                    <li>Attributes</li>
+                    <li>Options</li>
+                </ul>
+            <p>
+                Starting with the abilities menu, this menu acts as a skill tree for the player to manage their abilities. The player can view their current abilities, as well as unlock new abilities by spending skill points. When 
+                hoving over an ability, the player can view the ability's description and stats.
+            </p>
+
+            <div class="devlog-image">
+                <img src="rpgmenuAbility.png" alt="AbilityMenuShowcase" style="width:70%;height:70%">
+            </div>
+            
+            <p>
+                Next is the items menu, which allows the player to view and manage their items which are sorted into different categories. The player can also use items from this menu, which will apply the item's effect to the player. When hovering over an item, the player can view the item's description and stats.
+            </p>
+            
+            <div class="devlog-image">
+                <img src="rpgmenuItem.png" alt="ItemsMenuShowcase" style="width:70%;height:70%">
+            </div>
+            
+            <p>
+                The stats menu allows the player to view their current stats and selected skills. Here the player can see their health, mana, stamina, and attribute levels. They can swap out their selected skills for other skills they have unlocked through the abilities menu. 
+                
+            </p>
+            
+            <div class="devlog-image">
+                <img src="rpgmenuStatus.png" alt="StatsMenuShowcase" style="width:70%;height:70%">
+            </div>
+            
+            <p>
+                The equipment menu allows the player to view and manage their equipment. The player can equip and unequip different pieces of equipment, which will affect their stats. When hovering over a piece of equipment, the player can view the equipment's description and stats.
+                Each piece of equipment is also sorted into different categories, which the player can navigate through using the menu's tabs.
+            </p>
+            
+            <div class="devlog-image">
+                <img src="rpgmenuEquipment.png" alt="EquipmentMenuShowcase" style="width:70%;height:70%">
+            </div>
+            
+            <p>
+                The attributes menu allows the player to manage their attribute points, which they can spend to increase their stats. The player can view their current attribute levels and how many attribute points they have available to spend. This menu is quite lackluster compared to the others,
+                as it only allows the player to spend their attribute points points. There is no information about what each attribute does, which is something I would like to improve in the future.
+            </p>
+            
+            <div class="devlog-image">
+                <img src="rpgmenuAttribute.png" alt="AttributesMenuShowcase" style="width:70%;height:70%">
+            </div>
+            
+        </article>
+
+        <article class="devlog-entry" id="navigation-screen-flow">
+
+            <h3>NAVIGATION & SCREEN FLOW</h3>
+
+            <p>
+                MEOW MEOW MEOW MEOW MEOW MEOW 
+            </p>
+        </article>
+
+
+        <article class="devlog-entry" id="modular-ui">
+
+            <h3>MODULAR UI COMPONENTS</h3>
+
+            <p>
+                MEOW
+            </p>
+            
+        </article>
+        
+        <article class="devlog-entry" id="input-interaction">
+
+            <h3>INPUT & INTERACTION</h3>
+
+            <p>
+                MEOW
+            </p>
+
+        </article>
+
+        <article class="devlog-entry" id="visualDesign">
+
+            <h3>VISUAL DESIGN & FEEDBACK</h3>
+
+            <p>
+                MEOW
+            </p>
+
+        </article>
+        
+        <article class="devlog-entry" id="showcase">
+        
+        <h3>SHOWCASE</h3>
+        
+            <p>
+                A showcase of the project in action, showing off the combat system and UI.
+            </p>
+            
+                 
+        </article>
+        
+
+        <article class="devlog-entry" id="reflection">
+
+            <h3>REFLECTION</h3>
+
+            <h4> What Worked </h4>
+            <p>
+                I think the fundamental systems of the project worked well and communicated with eachother as intended. The combat system was functional and could easily be expanded upon with new skills, enemies, and other features like
+                a targetting system. The UI was functional and could be navigated with a controller, which was one of my main goals. The project was also completed within the time frame of the assignment, resulting in me receiving a 
+                First Class grade for the project. 
+            </p>
+
+            <h4> What I'd Improve</h4>
+            <p>
+                The main thing for me to improve would be the UI. I think it could adopt a more modular approach, as right now the skills inside of it are hardcoded into the widget, which when thinking about the game being an RPG, it would
+                be better to have the skills be generated dynamically based on the player's skill list. I'd also like to improve the enemy AI, as right now all it does is select a skill based on its weight. It doesn't take into account
+                the player's actions or current state of the battle like its own health. This improvement is more focused on algorithmic thinking and would require a more complex system to be implemented, which would be a good challenge for me to tackle in the future.
+            </p>
+
+            <h4> What I Learned </h4>
+            <p>
+                The key take away was getting a grasp on C++ and the quriks it has inside of Unreal Engine. I learned how to create and manage classes, functions, and variables in C++, as well as how to use pointers and references effectively. 
+                I also learned how to create and manage widgets in C++, which was a challenge but served as a great learning experience. I learned how to use delegates and events to communicate between different systems, which was a key part of making the combat system work. 
+                Overall, I feel like I have a much better understanding of C++ and how to use it effectively in Unreal Engine.
+            </p>
+
+        </article>
+        
+        
+    </section>
+    </div>
+    
+</main>
+
+<script>
+    const tocLinks = [...document.querySelectorAll('.page-toc a[href^="#"]')];
+    const sections = tocLinks
+        .map(link => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+
+    function updateActiveToc() {
+        const offset = 110; 
+        let activeSection = null;
+
+        for (const section of sections) {
+            if (section.getBoundingClientRect().top <= offset) {
+                activeSection = section;
+            } else {
+                break;
+            }
+        }
+
+        tocLinks.forEach(link => {
+            if (activeSection && link.hash === `#${activeSection.id}`) {
+                link.setAttribute("aria-current", "location");
+            } else {
+                link.removeAttribute("aria-current");
+            }
+        });
+    }
+
+    window.addEventListener("scroll", updateActiveToc, { passive: true });
+    window.addEventListener("hashchange", updateActiveToc);
+    updateActiveToc();
+</script>
+
+</body>
+</html>
