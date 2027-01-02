@@ -92,17 +92,23 @@
         <div class="project-gallery">
             
             <h2>GALLERY<span class="highlight">_</span></h2>
-            
+
             <div class="gallery-main">
-                <img src="Images/blender.svg" <!-- Replace with main image -->
+                <button class="gallery-thumb" type="button" data-full="rpgmenuStatus.png">
+                    <img src="rpgmenuStatus.png" alt="Stats menu">
+                </button>
             </div>
-    
+
             <div class="gallery-thumbnails">
-    
-                <img src="Images/gallery1.jpg" alt=""> <!-- Replace with images -->
-                <img src="Images/gallery2.jpg" alt=""> <!-- Replace with images -->
-                <img src="Images/gallery3.jpg" alt=""> <!-- Replace with images -->
-    
+                <button class="gallery-thumb" type="button" data-full="rpgmenuItem.png">
+                    <img src="rpgmenuItem.png" alt="Items menu">
+                </button>
+                <button class="gallery-thumb" type="button" data-full="rpgmenuEquipment.png">
+                    <img src="rpgmenuEquipment.png" alt="Equipment menu">
+                </button>
+                <button class="gallery-thumb" type="button" data-full="rpgmenuAbility.png">
+                    <img src="rpgmenuAbility.png" alt="Abilities menu">
+                </button>
             </div>
         </div>
     </section>
@@ -165,7 +171,13 @@
                 
                 <a href="#navigation-screen-flow">Navigation & Screen Flow</a>
                 <a href="#modular-ui">Modular UI Components</a>
-                <a href="#input-interaction">Input & Interaction</a>
+                
+                <div class="toc-subsections">
+                    <a href="#pauseButton">Pause Button</a>
+                    <a href="#skillButton">Skill Tree Button</a>
+                    <a href="#attributeButton">Attribute</a>
+                    <a href="#item-equipment">Item/Equipment</a>
+                </div>
                 <a href="#visualDesign">Visual Design & Feedback</a>
                 <a href="#showcase">Showcase</a>
                 <a href="#reflection">Reflection</a>
@@ -374,8 +386,31 @@
             <h3>NAVIGATION & SCREEN FLOW</h3>
 
             <p>
-                MEOW MEOW MEOW MEOW MEOW MEOW 
+                The menu system uses the pause menu as the centeral hub for navigation, with the player being able to access the different sub menus from here, without navigating through multiple menus to get to the one they want.
             </p>
+            
+            <p>
+                Selecting one of the sub menus will replace the pause menu with the corresponding submenu. This keeps the interface focused on the currently selected menu, rather than cluittering the screen with multiple menus symultaneously.
+            </p>
+            
+            <p>
+                Players can return to the pause menu at any point by pressing the back button (C on keyboard, B or Circle on controller). This allows them to quickly return to the pause menu without having to navigate through multiple menus, which is a common feature in modern RPGs.
+            </p>
+            
+            <div class="devlog-image">
+                <img src="rpgmenuflowchart.png" alt="NavigationShowcase" style="width:70%;height:70%">
+            </div>
+            
+            <p>
+                Below is also a video showcasing the navigation between the different menus.
+            </p>
+            
+            <div class="devlog-video">
+                <video controls>
+                    <source src="rpgmenuMenuFlow.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
         </article>
 
 
@@ -384,29 +419,111 @@
             <h3>MODULAR UI COMPONENTS</h3>
 
             <p>
-                MEOW
+                From experience, I know that UI systems can become quite complex and difficult to manage if they are not designed with modularity in mind. To combat this, the menu system was designed with this as a key consideration. 
+                The first step in achieving this was to create a set of reusuable UI components. 
+            </p>
+
+            <h4 id="pauseButton">Pause Button</h4>
+            <p>
+                I began by creating the pause menu button widget. These buttons have a set of properties that can be configered in the designer, such as the button's text, icon, and the menu it's associated with. I decided to make this 
+                reusesbale, as for a majoirty of the project's life cycle, the pause menu buttons were placeholders so making them all be the same widget would allow me to change the design of the buttons in one place rather than having
+                to change them all individually.
             </p>
             
-        </article>
-        
-        <article class="devlog-entry" id="input-interaction">
+            <div class="devlog-image">
+                <img src="rpgmenuPauseButton.png" alt="ModularUIShowcase" style="width:70%;height:70%">
+            </div>
 
-            <h3>INPUT & INTERACTION</h3>
-
+            <h4 id="skillButton">Skill Tree Button</h4>
             <p>
-                MEOW
+                The skill tree buttons were made modular as to save me from hardcoding a bunch of buttons for the skill tree widget. This would also allow me to easily add new skills later on in the project without needing to create
+                new buttons for each skill. The skill buttons also have a set of properties that can be configred in the designer. The data for each skill is stored in a struct (thanks to the framework), which is then fed into the button to display all 
+                of the relevant inforamtion about the skill. 
+            </p>
+            
+            <p>
+                This button also has the ability to tell the skill tree widget to unlock the ability that's linked to it, which is done by the button running an event that the skill tree widget is listening for.
+                This then also triggers the node widget to update its appearence to show that the next skill has been unlocked. 
             </p>
 
+            <div class="devlog-image">
+                <img src="rpgmenuSkillButton.png" alt="ModularUIShowcase" style="width:70%;height:70%">
+            </div>
+            
+            <h4 id="attributeButton">Attribute</h4>
+            <p>
+                The attribute buttons were one of the last things I made for the project, as they were only needed for the attributes menu. The framework came with a list of the player's attributes, stored as an array of structs,
+                as well as an enum for the different types. I used the enum on a select node to turn it into an integar that could be used to index into the array of structs to get the relevant data for each attribute. This data was then fed into the attribute button to display the attribute's name, level, and description.
+            </p>
+
+            <div class="devlog-image">
+                <img src="rpgmenuAttributeInt.png" alt="ModularUIShowcase" style="width:70%;height:70%">
+            </div>
+            
+            <p>
+                This also had the same reasoning as the other buttons, as I could easily edit the design of the buttons later down the line if I decided to change the art style or font. I could've also added new attributes later on
+                and this wouldn't have been an issue as the buttons would be generated dynamically based on the player's attributes.
+            </p>
+
+
+            <h4 id="item-equipment">Item/Equipment</h4>
+            <p>
+                The item and equipment buttons were also made modular for the same reasons as the other buttons. They're grouped together here as they both use the same underlying system, which is the framework's inventory system.
+                This is stored as an array of structs, as well as an enum for the different types such as headgears, consumables, leggings etc..
+            </p>
+
+            <div class="devlog-image">
+                <img src="rpgmenuAnnotatedItemButt.png" alt="itembutton" style="width:70%;height:70%">
+            </div>
+            
+            <p>
+                The contents of the button are generated dynamically based on the data from the inventory system, which allows for new items and equipment to be added to the player's inventory without needing to create new buttons for them. 
+                This also means things like the name, icon are all pulled from the data linked to that item/equipment, which allows for new items and equipment to be added to the player's inventory without needing to create new buttons for them.
+            </p>
         </article>
+        
 
         <article class="devlog-entry" id="visualDesign">
 
             <h3>VISUAL DESIGN & FEEDBACK</h3>
 
             <p>
-                MEOW
+                The visual design of the menu system was built around a constellation and space-inspired theme. I wanted the menus to feel choesive, with a consistent visual identity across all of the different menus, rather than 
+                having each menu feel like its own seperate interface.
+            </p>
+            
+            <p>
+                This influenced both the background and layouts of the menus, with the aim of creating an interface that felt connected while still allowing for each menu to serve its own purpose.
+            </p>
+            
+            <p>
+                An important consideration was the visual feedback, as I wanted to make sure the menus clearly communicated player interactions. Rather than simply displaying informatiom, the menus had to respond to the player's actions
+                and provide a visual feedback when interacting with the different elements. This was done through the use of hover and selection states, as well as animations.
             </p>
 
+            <h4 id="visualIdentity">Visual Identity</h4>
+            
+            <p>
+                The visual direction for the menu system was centered around a constellation and space-inspired theme. I wanted to establish a cosistent visual identity across all of the different menus,
+                ensuring that each felt part of the same interface rather than a collection of unrelated widgets.
+            </p>
+            
+            <div class="devlog-image">
+                <img src="rpgmenuVisualDesign.png" alt="VisualDesignShowcase" style="width:70%;height:70%">
+            </div>
+
+            
+            <h4 id="visualIdentity">Visual Hierachy & Information</h4>
+
+            <p>
+                Another consideration was how information was portrayed throughout the menus. Each screen contained different types of information, I wanted to ensure that important details were easy to identify at a quick glance, without
+                overcrowding the menu.
+            </p>
+
+            <div class="devlog-image">
+                <img src="rpgmenuVisualHeirachy.png" alt="VisualHeirachyShowcase" style="width:70%;height:70%">
+            </div>
+            
         </article>
         
         <article class="devlog-entry" id="showcase">
@@ -414,9 +531,16 @@
         <h3>SHOWCASE</h3>
         
             <p>
-                A showcase of the project in action, showing off the combat system and UI.
+                A showcase of the project in action.
             </p>
             
+            
+            <div class="devlog-video">
+                <video controls>
+                    <source src="rpgmenuShowcase.mp4" type="video/mp4">
+                    Your browser does not support the video tag.
+                </video>
+            </div>
                  
         </article>
         
@@ -427,23 +551,28 @@
 
             <h4> What Worked </h4>
             <p>
-                I think the fundamental systems of the project worked well and communicated with eachother as intended. The combat system was functional and could easily be expanded upon with new skills, enemies, and other features like
-                a targetting system. The UI was functional and could be navigated with a controller, which was one of my main goals. The project was also completed within the time frame of the assignment, resulting in me receiving a 
-                First Class grade for the project. 
+                I'm fairly pleased with how this project turned out. I'm happy with how the underlying systems for the menu were implemented and functioned. The modular approach I took to the UI allowed for a more efficient development
+                process and made it easy to manage and expand upon each of the menus as needed. 
             </p>
 
             <h4> What I'd Improve</h4>
             <p>
-                The main thing for me to improve would be the UI. I think it could adopt a more modular approach, as right now the skills inside of it are hardcoded into the widget, which when thinking about the game being an RPG, it would
-                be better to have the skills be generated dynamically based on the player's skill list. I'd also like to improve the enemy AI, as right now all it does is select a skill based on its weight. It doesn't take into account
-                the player's actions or current state of the battle like its own health. This improvement is more focused on algorithmic thinking and would require a more complex system to be implemented, which would be a good challenge for me to tackle in the future.
+                I'm not too happy with how the visuals turned out. I'm by no means an artist which is why I think the visual design was quite lacking in some areas, most notably the skill tree. I did have a vision for it but due to my 
+                lack of artistic ability, I wasn't able to deliver as I had hoped. I also didn't do that much research into different designs for constellation and space-inspired UI, which I think would have helped me create a more
+                visually appealing interface. 
+            </p>
+            
+            <p>
+                The main thing is that I should've focused a bit more on research and planning the design as I pretty much jumped straight into the mechanics and functionality first without thinking about how they should really look.
+                I think this is a common mistake that I make when it comes to UI design, as I tend to focus on the functionality and mechanics rather than the visual design. I think this is something that I need to work on in future projects, 
+                as I think the visual design is just as important as the functionality and mechanics.
             </p>
 
             <h4> What I Learned </h4>
             <p>
-                The key take away was getting a grasp on C++ and the quriks it has inside of Unreal Engine. I learned how to create and manage classes, functions, and variables in C++, as well as how to use pointers and references effectively. 
-                I also learned how to create and manage widgets in C++, which was a challenge but served as a great learning experience. I learned how to use delegates and events to communicate between different systems, which was a key part of making the combat system work. 
-                Overall, I feel like I have a much better understanding of C++ and how to use it effectively in Unreal Engine.
+                The key take away was that I need to focus more on the visual design and research different designs for the type of UI I'm trying to create. I also need to focus more on planning the design before jumping straight into the mechanics and functionality.
+                I also learnt about more optimised ways of implementing UI in Unreal Engine, such as using a modular approach and creating reusuable components. This allowed for a more efficient development process and made it easier to manage and expand upon each of 
+                the menus as needed.
             </p>
 
         </article>

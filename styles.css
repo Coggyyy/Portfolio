@@ -607,13 +607,45 @@ nav a.active::after
     border: 1px solid #333;
     border-radius: 3px;
 
-    cursor: pointer;
+    cursor: zoom-in;
 
     transition: border-color 0.2s ease;
 }
 
 .gallery-thumbnails img:hover {
     border-color: var(--accent-color);
+}
+
+.gallery-thumbnails .gallery-thumb {
+    width: 100%;
+    padding: 0;
+    background: transparent;
+    border: 1px solid #333;
+    border-radius: 3px;
+    cursor: zoom-in;
+}
+
+.gallery-thumbnails .gallery-thumb img {
+    display: block;
+    width: 100%;
+    height: 65px;
+    object-fit: cover;
+}
+
+.gallery-main .gallery-thumb {
+    display: block;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: zoom-in;
+}
+
+.gallery-main .gallery-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
 }
 
 /* ---------- Project Page: Technical Details ---------- */
